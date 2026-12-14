@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audisi Suara Perempuan - Kisah Moni</title>
+<style>
+  :root {
+    --ink: #24382e;
+    --muted: #62776a;
+    --paper: #fffaf0;
+    --card: #ffffff;
+    --line: #e6dccb;
+    --forest: #2f6b4f;
+    --honey: #f5b83d;
+    --rose: #f4a7a7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 20px 64px;
+    background:
+      radial-gradient(circle at 10% 0%, #fff0c8 0, transparent 38%),
+      radial-gradient(circle at 90% 20%, #dff0df 0, transparent 40%),
+      var(--paper);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  .eyebrow {
+    margin: 0 0 6px;
+    color: var(--forest);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  h1 { margin: 0; font-size: clamp(28px, 5vw, 44px); line-height: 1.1; }
+  .lead { max-width: 62ch; color: var(--muted); font-size: 17px; }
+  .note {
+    margin: 20px 0 28px;
+    padding: 14px 16px;
+    border: 1px solid #d8e8dc;
+    border-radius: 16px;
+    background: #f3fbf4;
+    font-size: 14px;
+  }
+  .grid { display: grid; gap: 18px; }
+  @media (min-width: 760px) { .grid { grid-template-columns: 1fr 1fr; } }
+  .card {
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--card);
+    box-shadow: 0 10px 24px rgba(63, 83, 58, .07);
+  }
+  .card--pick { border-color: var(--forest); box-shadow: 0 0 0 3px #e2f1e5, 0 14px 30px rgba(47, 107, 79, .12); }
+  .tag {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #eef7ef;
+    color: var(--forest);
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .tag--old { background: #f4f1ea; color: #7a6a50; }
+  .tag--alt { background: #fff4dc; color: #8a5a00; }
+  h2 { margin: 0 0 4px; font-size: 21px; }
+  .desc { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+  .clip { margin-top: 14px; }
+  .clip p { margin: 0 0 4px; font-size: 12px; font-weight: 800; color: var(--muted); }
+  audio { width: 100%; height: 42px; }
+  .foot { margin-top: 26px; color: var(--muted); font-size: 13px; }
+  .foot strong { color: var(--ink); }
+  .pill {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    background: var(--honey); color: #4a3500; font-size: 12px; font-weight: 800;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Kisah Moni / audisi suara</p>
+  <h1>Suara perempuan yang mana?</h1>
+  <p class="lead">Tiga contoh membaca teks yang sama. Profil laki-laki dan narator dewasa tidak diubah.</p>
+
+  <div class="note">
+    <span class="pill">Aktif sekarang</span>
+    <strong>Google Translate TTS (perempuan Indonesia)</strong> sudah dipasang sebagai suara
+    <em>Perempuan ramah</em>. Dengarkan dulu, lalu bandingkan dengan suara lama dan alternatif Piper.
+    Semua audio ini contoh prototipe, bukan rekaman voice actor final.
+  </div>
+
+  <div class="grid">
+    <section class="card card--pick">
+      <span class="tag">Baru / dipakai</span>
+      <h2>Google Translate TTS</h2>
+      <p class="desc">Perempuan Indonesia, jelas, natural, tempo normal. Paling dekat dengan suara
+        sehari-hari dan tidak terdengar seperti robot berita.</p>
+      <div class="clip"><p>Pembuka cerita (p1)</p>
+        <audio controls preload="metadata" src="../assets/audio/candidates/gtts-new-p1.mp3"></audio>
+      </div>
+      <div class="clip"><p>Penutup cerita (p17)</p>
+        <audio controls preload="metadata" src="../assets/audio/candidates/gtts-new-p17.mp3"></audio>
+      </div>
+      <div class="clip"><p>Contoh pendek</p>
+        <audio controls preload="metadata" src="../assets/audio/candidates/gtts-new-sample.mp3"></audio>
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="tag tag--old">Lama</span>
+      <h2>Edge TTS - Gadis</h2>
+      <p class="desc">Perempuan Indonesia, lebih pelan dan lembut. Suara ini yang diganti.</p>
+      <div class="clip"><p>Pembuka cerita (p1)</p>
+        <audio controls preload="metadata" src="../assets/audio/candidates/gadis-old/p1.mp3"></audio>
+      </div>
+      <div class="clip"><p>Penutup cerita (p17)</p>
+        <audio controls preload="metadata" src="../assets/audio/candidates/gadis-old/p17.mp3"></audio>
+      </div>
+      <div class="clip"><p>Contoh pendek</p>
+        <audio controls preload="metadata" src="../assets/audio/candidates/gadis-old/sample.mp3"></audio>
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="tag tag--alt">Alternatif</span>
+      <h2>Piper - news_tts</h2>
+      <p class="desc">Perempuan Indonesia dari model open-source Piper. Lebih ringkas dan
+        terasa seperti pembaca berita; belum dipakai karena tempo dan karakternya kurang hangat.</p>
+      <div class="clip"><p>Pembuka cerita (p1)</p>
+        <audio controls preload="metadata" src="../assets/audio/candidates/piper-p1.wav"></audio>
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="tag">Tidak berubah</span>
+      <h2>Laki-laki &amp; narator</h2>
+      <p class="desc">Ardi (Edge TTS) tetap sama persis. Tidak ada file, rate, atau pitch laki-laki
+        yang disentuh pada perubahan ini.</p>
+      <div class="clip"><p>Laki-laki ramah (sample)</p>
+        <audio controls preload="metadata" src="../assets/audio/boy/sample.mp3"></audio>
+      </div>
+      <div class="clip"><p>Narator dewasa (sample)</p>
+        <audio controls preload="metadata" src="../assets/audio/adult/sample.mp3"></audio>
+      </div>
+    </section>
+  </div>
+
+  <p class="foot">
+    Catatan rilis: Google Translate TTS dan Piper dipakai untuk prototipe. Sebelum rilis komersial,
+    ganti dengan rekaman voice actor berlisensi. Brief ada di <strong>docs/voice-brief.md</strong>.
+  </p>
+</div>
+</body>
+</html>

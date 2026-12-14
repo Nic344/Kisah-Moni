@@ -1,0 +1,30 @@
+# Local archives, exports, and presentation materials
+/Cadangan/
+/Expo Kisah Moni/
+/screenshots/
+/*.zip
+/*.docx
+/*.png
+/*.html
+/BACA-DULU.txt
+/README-UNTUK-DOSEN.md
+/Kisah-Moni-Source/*.html
+
+# Local build output, development environments, and credentials
+.build/
+.idea/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+key.properties
+keystore.properties
+google-services.json
+Thumbs.db
+.DS_Store

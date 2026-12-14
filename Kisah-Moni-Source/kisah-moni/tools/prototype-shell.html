@@ -1,0 +1,244 @@
+<!-- ============================================================
+     Peta prototipe Kisah Moni (hanya untuk build prototipe).
+     Dipasang oleh tools/build-prototype.mjs di depan bundel aplikasi.
+     - Panel kiri: pilih perangkat dan lompat ke layar mana pun
+     - Bingkai HP / HP lanskap / iPad lanskap / iPad potret / layar penuh
+     ============================================================ -->
+<style>
+  body[data-proto] {
+    --desk: #1B1409; --desk-card: #2A2011; --desk-line: #45371F;
+    --desk-fg: #F0EAD0; --desk-muted: #B3AA8A; --desk-on: #8DA432; --desk-on-fg: #1B1409;
+    display: grid; grid-template-columns: 300px minmax(0, 1fr); place-items: stretch;
+    height: 100%; overflow: hidden; background: var(--desk); color: var(--desk-fg);
+  }
+  .proto-rail {
+    min-height: 0; overflow-y: auto; padding: 22px 14px 28px 22px;
+    display: flex; flex-direction: column; gap: 18px; scrollbar-width: thin;
+    font-family: var(--font-body); color: var(--desk-fg);
+  }
+  .proto-rail h1 { font: 700 34px/1 var(--font); margin: 2px 0 6px; color: var(--desk-fg); }
+  .proto-eyebrow, .proto-grp h2 { font: 800 12px/1.2 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--desk-muted); margin: 0 0 6px; }
+  .proto-rail p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--desk-muted); }
+  .proto-grp { display: flex; flex-direction: column; gap: 2px; }
+  .proto-grp > button {
+    display: flex; gap: 10px; align-items: baseline; text-align: left; width: 100%;
+    padding: 6px 10px; border-radius: 10px; font: 700 14px/1.3 var(--font-body); color: var(--desk-fg);
+  }
+  .proto-grp > button b { width: 22px; flex: none; font: 600 13px/1 var(--font); color: var(--desk-muted); font-variant-numeric: tabular-nums; }
+  .proto-grp > button small { color: var(--desk-muted); font-weight: 600; }
+  .proto-grp > button:hover { background: var(--desk-card); }
+  .proto-grp > button.on, .proto-devs button.on, .proto-pages button.on { background: var(--desk-on); color: var(--desk-on-fg); }
+  .proto-grp > button.on b, .proto-grp > button.on small { color: inherit; }
+  .proto-devs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .proto-devs button, .proto-tool {
+    border: 1px solid var(--desk-line); border-radius: 10px; padding: 7px 12px;
+    font: 800 14px/1.2 var(--font-body); color: var(--desk-fg);
+  }
+  .proto-pages { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+  .proto-pages button {
+    height: 34px; border-radius: 8px; border: 1px solid var(--desk-line);
+    font: 600 14px/1 var(--font); color: var(--desk-fg); font-variant-numeric: tabular-nums;
+  }
+  .proto-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+  .proto-stage { position: relative; min-width: 0; min-height: 0; display: grid; place-items: center; overflow: hidden; padding: 24px; }
+  .proto-fit { position: relative; }
+  body[data-proto] .device {
+    position: absolute; top: 0; left: 0;
+    width: var(--pw) !important; height: var(--ph) !important; max-height: none !important;
+    border-radius: var(--pr, 40px) !important;
+    box-shadow: 0 0 0 10px #0f1713, 0 0 0 12px #3b2d18, 0 34px 70px -24px #000 !important;
+    transform: scale(var(--ps, 1)); transform-origin: 0 0;
+  }
+  /* Warna teks aplikasi tidak ikut warna panel */
+  body[data-proto] .device { color: var(--ink); font-family: var(--font); }
+  .proto-exit {
+    display: none; position: fixed; z-index: 200; left: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    padding: 9px 15px; border-radius: 999px; background: rgb(27 20 9 / .82); color: #F0EAD0;
+    font: 800 13px/1 var(--font-body);
+  }
+  /* Layar penuh: tanpa panel dan tanpa bingkai */
+  body[data-proto="fill"] { grid-template-columns: minmax(0, 1fr); }
+  body[data-proto="fill"] .proto-rail { display: none; }
+  body[data-proto="fill"] .proto-stage { padding: 0; }
+  body[data-proto="fill"] .proto-fit { width: 100% !important; height: 100% !important; }
+  body[data-proto="fill"] .device { width: 100% !important; height: 100% !important; border-radius: 0 !important; box-shadow: none !important; transform: none; }
+  body[data-proto="fill"]:not(.proto-narrow) .proto-exit { display: inline-flex; }
+  @media (prefers-reduced-motion: reduce) { body[data-proto] .device { transition: none; } }
+</style>
+<script>
+(() => {
+  const body = document.body;
+  const device = document.getElementById('device');
+  if (!device) return;
+  const DEV = {
+    phone: { w: 390, h: 844, r: 40, tablet: false },
+    phonel: { w: 844, h: 390, r: 40, tablet: false, land: true },
+    ipadl: { w: 1024, h: 768, r: 30, tablet: true },
+    ipadp: { w: 768, h: 1024, r: 30, tablet: true },
+  };
+  let mode = 'phone';
+  let saved = 'phone';
+  try { saved = localStorage.getItem('kisahmoni.proto.device') || 'phone'; } catch (e) { /* tanpa penyimpanan */ }
+  if (DEV[saved] || saved === 'fill') mode = saved;
+
+  const el = (tag, attrs, ...kids) => {
+    const n = document.createElement(tag);
+    Object.entries(attrs || {}).forEach(([k, v]) => {
+      if (k === 'class') n.className = v; else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v);
+    });
+    kids.flat().forEach((k) => k != null && n.append(k.nodeType ? k : document.createTextNode(String(k))));
+    return n;
+  };
+
+  /* ---------- aksi ---------- */
+  const M = () => window.__moni;
+  const later = (fn, ms = 650) => setTimeout(fn, ms);
+  const clickIn = (sel) => {
+    const scr = document.querySelector('#app .screen:not([inert]):last-child') || document;
+    const n = scr.querySelector(sel) || document.querySelector(sel);
+    if (n) n.click();
+  };
+  function ensureDemo() {
+    const st = M().store;
+    if (!st.isSignedIn()) {
+      st.addAccount('demo@kisahmoni.id');
+      st.update({ onboarded: true });
+    }
+  }
+  const pub = (name, params) => () => M().reset(name, params || {});
+  const kid = (name, params, after) => () => { ensureDemo(); M().reset(name, params || {}); if (after) later(after); };
+  const par = (name, params, prep) => () => { ensureDemo(); if (prep) prep(M().store); M().openAsParent(name, params || {}); };
+  const plus = (st) => { if (st.state.entitlement === 'free') st.update({ entitlement: 'trial', plan: 'monthly' }); };
+
+  const MAP = [
+    ['Onboarding', [
+      ['Splash', pub('splash')],
+      ['Welcome', pub('welcome')],
+      ['Login', pub('login'), 'Masuk'],
+      ['One-time code', pub('otp'), 'OTP'],
+      ['Who is using?', pub('who')],
+      ['Parent sign-up', pub('parentsignup')],
+      ['Child profile', kid('childprofile', { from: 'signup' })],
+      ['Pick Moni color', kid('pickmoni', { from: 'signup' })],
+    ]],
+    ['Child mode', [
+      ['Home', kid('home')],
+      ['Story cover', kid('storycover')],
+      ['Reader', kid('reader', { page: 1 })],
+      ['Kata Baru card', kid('reader', { page: 1 }, () => clickIn('.kar .kw'))],
+      ['Choice moment', kid('reader', { page: 11 })],
+      ['Moni pause tip', kid('reader', { page: 11 }, () => clickIn('.rd__opt:nth-child(2)'))],
+      ['Pause menu', kid('reader', { page: 2 }, () => clickIn('.rd__top .iconbtn:last-child'))],
+      ['Culture corner', kid('reader', { page: 13 }, () => clickIn('.rd__chip'))],
+      ['Moni quiz', kid('checkin')],
+      ['Feelings', kid('checkin', { step: 3 })],
+      ['Who can I tell', kid('trusted')],
+      ['Sticker', kid('sticker')],
+      ['Locked story', kid('lockedstory')],
+    ]],
+    ['Parent mode', [
+      ['Parent gate', kid('gate')],
+      ['Dashboard', par('dashboard')],
+      ['Story preview', par('storypreview')],
+      ['Parent guide', par('guide')],
+      ['Privacy and data', par('privacy')],
+      ['Account', par('account')],
+    ]],
+    ['Plans and payment', [
+      ['Langganan', par('plans')],
+      ['Checkout', par('checkout', { cycle: 'monthly' })],
+      ['Payment success', par('paysuccess', {}, plus)],
+      ['Payment failed', par('payfailed')],
+      ['Manage subscription', par('manage', {}, plus)],
+      ['Growth report', par('report')],
+    ]],
+  ];
+
+  /* ---------- panel ---------- */
+  let n = 0;
+  const groups = MAP.map(([title, items]) => el('div', { class: 'proto-grp' },
+    el('h2', null, title),
+    items.map(([label, run, note]) => {
+      n += 1;
+      const b = el('button', { type: 'button' }, el('b', null, n), label, note ? el('small', null, note) : null);
+      b.addEventListener('click', () => { mark(b); run(); });
+      return b;
+    })));
+  const pages = el('div', { class: 'proto-pages' },
+    Array.from({ length: 17 }, (_, i) => {
+      const b = el('button', { type: 'button', 'aria-label': `Story page ${i + 1}` }, i + 1);
+      b.addEventListener('click', () => { mark(b); kid('reader', { page: i + 1 })(); });
+      return b;
+    }));
+  const devs = el('div', { class: 'proto-devs', role: 'group', 'aria-label': 'Device' },
+    [['phone', 'Phone'], ['phonel', 'Phone landscape'], ['ipadl', 'iPad landscape'], ['ipadp', 'iPad portrait'], ['fill', 'Fill screen']]
+      .map(([k, label]) => el('button', { type: 'button', 'data-dev': k, onclick: () => setMode(k) }, label)));
+  const tools = el('div', { class: 'proto-tools' },
+    el('button', { type: 'button', class: 'proto-tool', onclick: () => { mark(null); M().reset('splash'); } }, 'Restart from splash'),
+    el('button', { type: 'button', class: 'proto-tool', onclick: () => { mark(null); M().store.reset(); M().reset('splash'); } }, 'Reset demo data'));
+
+  const rail = el('aside', { class: 'proto-rail', 'aria-label': 'Prototype map' },
+    el('header', null,
+      el('p', { class: 'proto-eyebrow' }, 'Clickable prototype'),
+      el('h1', null, 'Kisah Moni'),
+      el('p', null, 'Moni Pemimpin Hutan, the team build. Tap through like a child or a parent, or jump straight to a screen. Parent screens open without the gate here.')),
+    el('div', { class: 'proto-grp' }, el('h2', null, 'Device'), devs),
+    groups,
+    el('div', { class: 'proto-grp' }, el('h2', null, 'Story pages'), pages),
+    tools,
+    el('p', null, 'Progress is saved in this browser only. Sound starts after your first tap.'));
+
+  function mark(btn) {
+    rail.querySelectorAll('.proto-grp > button.on, .proto-pages button.on').forEach((b) => b.classList.remove('on'));
+    if (btn) btn.classList.add('on');
+  }
+
+  const fit = el('div', { class: 'proto-fit' });
+  const stage = el('main', { class: 'proto-stage' }, fit);
+  const exit = el('button', { type: 'button', class: 'proto-exit', onclick: () => setMode(DEV[lastFramed] ? lastFramed : 'phone') }, 'Back to map');
+  let lastFramed = DEV[mode] ? mode : 'phone';
+  device.before(rail);
+  rail.after(stage);
+  fit.append(device);
+  body.append(exit);
+
+  /* ---------- perangkat ---------- */
+  // Layar kecil (HP tegak atau miring): langsung layar penuh tanpa panel
+  const narrow = () => window.innerWidth <= 820 || window.innerHeight <= 500;
+  function layout() {
+    const isNarrow = narrow();
+    body.classList.toggle('proto-narrow', isNarrow);
+    const m = isNarrow ? 'fill' : mode;
+    body.dataset.proto = m === 'fill' ? 'fill' : 'framed';
+    devs.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.dev === mode));
+    if (m === 'fill') {
+      body.classList.toggle('is-tablet', Math.min(window.innerWidth, window.innerHeight) >= 600 && window.innerWidth >= 700);
+      body.classList.toggle('is-phone-land', window.innerHeight < 600 && window.innerWidth > window.innerHeight);
+      fit.style.width = fit.style.height = '';
+      return;
+    }
+    const d = DEV[m];
+    body.classList.toggle('is-tablet', d.tablet);
+    body.classList.toggle('is-phone-land', !!d.land);
+    const W = stage.clientWidth - 64;
+    const H = stage.clientHeight - 64;
+    const s = Math.min(1, W / d.w, H / d.h);
+    device.style.setProperty('--pw', d.w + 'px');
+    device.style.setProperty('--ph', d.h + 'px');
+    device.style.setProperty('--pr', d.r + 'px');
+    device.style.setProperty('--ps', String(s));
+    fit.style.width = Math.floor(d.w * s) + 'px';
+    fit.style.height = Math.floor(d.h * s) + 'px';
+  }
+  function setMode(k) {
+    mode = k;
+    if (DEV[k]) lastFramed = k;
+    try { localStorage.setItem('kisahmoni.proto.device', k); } catch (e) { /* tanpa penyimpanan */ }
+    layout();
+  }
+  body.dataset.proto = 'framed';
+  layout();
+  window.addEventListener('resize', layout);
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(layout).observe(stage);
+})();
+</script>

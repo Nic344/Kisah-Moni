@@ -1,0 +1,456 @@
+/* ============================================================
+   KISAH MONI — revisi Desember 2026
+   - Layar baca: gambar 2/3, garis batik, teks 1/3
+   - Sorotan kata kuning mengikuti narasi
+   - Semua tokoh bergerak (gerak diam per pose)
+   - Pop-up kecil di tengah layar
+   - Kuis bergambar, keluarga monyet, tablet layar penuh
+   ============================================================ */
+
+:root {
+  --rd-paper: #FFF8E8;
+  --rd-ink: #2B2317;
+  --rd-hl: #FFD166;          /* kuning sorotan = --sun-400 */
+  --rd-hl-edge: #F2B437;
+  --batik-bg: #6E4119;
+  --batik-gold: #E2A93B;
+}
+
+.app { container: app / inline-size; }
+
+/* ------------------------- Tablet & desktop ------------------------- */
+/* iPad / tablet: tanpa bingkai HP, isi layar penuh */
+body.is-tablet { display: block; background: var(--paper); }
+body.is-tablet .device {
+  width: 100vw; height: 100dvh; max-height: none;
+  border-radius: 0; box-shadow: none;
+}
+body.is-tablet .screen__body,
+body.is-tablet .screen__foot,
+body.is-tablet .appbar {
+  padding-left: max(20px, calc((100% - 760px) / 2));
+  padding-right: max(20px, calc((100% - 760px) / 2));
+}
+
+/* ============================== LAYAR BACA ============================== */
+.screen.rd {
+  display: grid;
+  grid-template-rows: minmax(0, 2fr) auto minmax(0, 1fr);
+  background: var(--rd-paper);
+  --rd-max: 23;
+  --rd-min: 15;
+}
+.rd__art { position: relative; overflow: hidden; background: #0c1a14; touch-action: pan-y; isolation: isolate; }
+.world-host { z-index: 0; }
+.world-host { position: absolute; inset: 0; overflow: hidden; }
+.world { position: absolute; }
+.world-bg, .world-clip {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  display: block; user-select: none; -webkit-user-drag: none; pointer-events: none;
+}
+.world-bg { animation: rdSceneIn .4s ease-out both; }
+@keyframes rdSceneIn { from { opacity: .55; } }
+
+.rd__fx { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.rd__fx > * { position: absolute; inset: 0; }
+
+/* Bar atas: beranda, kemajuan, jeda */
+.rd__top {
+  position: absolute; z-index: 6; top: 10px; left: 12px; right: 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+body.is-tablet .rd__top { top: 12px; }
+.rd__top .iconbtn {
+  width: 52px; height: 52px; min-width: 52px;
+  background: rgb(12 26 20 / 0.42); color: #fff; border: 0;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.rd__progress { flex: 1; height: 10px; border-radius: 99px; background: rgb(255 255 255 / 0.45); overflow: hidden; }
+.rd__progress i { display: block; height: 100%; border-radius: 99px; background: var(--rd-hl); transition: width .35s ease; }
+
+/* Tombol kecil di gambar: Pantun, Kata Baru, Pesan Moni, Tahukah kamu */
+.rd__chips {
+  position: absolute; z-index: 6; left: 12px; bottom: 12px; right: 12px;
+  display: flex; flex-wrap: wrap; gap: 8px; pointer-events: none;
+}
+.rd__chip {
+  pointer-events: auto; min-height: 44px; padding: 0 14px; border-radius: 999px;
+  background: rgb(255 253 245 / 0.95); color: #3b2a0c; font: 800 15px/1 var(--font);
+  box-shadow: 0 3px 0 rgb(80 56 22 / 0.35); border: 2px solid #F3DDA6;
+}
+.rd__chip:active { transform: translateY(2px); box-shadow: none; }
+.rd--choice .rd__chips { display: none; }
+
+/* Garis batik kawung pemisah gambar dan teks */
+.rd__divider {
+  height: 18px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%236E4119'/%3E%3Cg fill='%23F4DCA6' stroke='%233B2410' stroke-width='.8'%3E%3Cellipse cx='12' cy='5.6' rx='3' ry='4.6'/%3E%3Cellipse cx='12' cy='18.4' rx='3' ry='4.6'/%3E%3Cellipse cx='5.6' cy='12' rx='4.6' ry='3'/%3E%3Cellipse cx='18.4' cy='12' rx='4.6' ry='3'/%3E%3C/g%3E%3Ccircle cx='12' cy='12' r='1.7' fill='%23E2A93B'/%3E%3Cg fill='%23E2A93B'%3E%3Ccircle cx='0' cy='0' r='1.4'/%3E%3Ccircle cx='24' cy='0' r='1.4'/%3E%3Ccircle cx='0' cy='24' r='1.4'/%3E%3Ccircle cx='24' cy='24' r='1.4'/%3E%3C/g%3E%3C/svg%3E")
+    center / 14px 14px repeat-x,
+    var(--batik-bg);
+  border-top: 2px solid var(--batik-gold);
+  border-bottom: 2px solid var(--batik-gold);
+  box-shadow: 0 -3px 8px rgb(0 0 0 / 0.18);
+  position: relative; z-index: 3;
+}
+
+/* Area teks 1/3 */
+.rd__text {
+  min-height: 0; display: flex; flex-direction: column; gap: 10px;
+  padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
+  background: var(--rd-paper);
+}
+body.is-tablet .rd__text { padding-left: max(24px, calc((100% - 860px) / 2)); padding-right: max(24px, calc((100% - 860px) / 2)); }
+.rd__textbox { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain; }
+.rd__textbox::-webkit-scrollbar { display: none; }
+
+/* Karaoke */
+.kar {
+  margin: 0; font-family: var(--font); font-weight: 700; font-size: 22px; line-height: 1.42;
+  color: var(--rd-ink); letter-spacing: 0.005em; animation: fadeUp .35s ease both;
+}
+.kar--ask { font-weight: 800; }
+.kar__w { border-radius: 8px; transition: background-color .12s ease, box-shadow .12s ease; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.kar__w.is-on { background: var(--rd-hl); box-shadow: 0 0 0 3px var(--rd-hl), 0 2px 0 3px var(--rd-hl-edge); }
+.kar .kw {
+  font: inherit; color: #1F5B3B; background: #E2F1E6; border-radius: 8px;
+  padding: 0 4px; border-bottom: 3px dotted #4E9E6A; box-shadow: none; margin: 0;
+}
+.kar .kw::after { content: " ✨"; font-size: .7em; }
+.kar__w.is-on .kw { background: var(--rd-hl); color: var(--rd-ink); }
+
+/* Kontrol: Kembali, putar, halaman, Lanjut */
+.rd__controls { display: flex; align-items: center; gap: 10px; flex: none; }
+.rd__nav {
+  min-height: 56px; padding: 0 16px; border-radius: 18px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  font: 800 18px/1 var(--font);
+}
+.rd__back { background: #fff; color: #5B4313; border: 2px solid #ECD9A8; box-shadow: 0 3px 0 #ECD9A8; }
+.rd__back:disabled { opacity: .38; box-shadow: none; cursor: default; }
+.rd__next { margin-left: auto; background: #FFD360; color: #503816; border: 2px solid #C58C36; box-shadow: 0 4px 0 #C58C36; }
+.rd__nav:active:not(:disabled) { transform: translateY(3px); box-shadow: none; }
+.rd__next.is-ready { animation: rdNudge 1.5s ease-in-out infinite; }
+@keyframes rdNudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+.rd__play {
+  width: 56px; height: 56px; min-width: 56px; border-radius: 50%;
+  display: grid; place-items: center; color: #fff;
+  background: linear-gradient(180deg, #2A7048, #1F5B3B); box-shadow: 0 4px 0 #0E2B1C;
+}
+.rd__play:active { transform: translateY(3px); box-shadow: none; }
+.rd__count { font: 800 15px/1 var(--font-body); color: #7A6437; min-width: 42px; text-align: center; font-variant-numeric: tabular-nums; }
+.rd__pick { margin-left: auto; font: 800 14px/1.2 var(--font-body); color: #7A6437; text-align: right; }
+@container app (max-width: 370px) {
+  .rd__navt { display: none; }
+  .rd__nav { min-width: 56px; padding: 0 12px; }
+  .rd__text { padding-left: 14px; padding-right: 14px; }
+}
+
+/* ---------------------- Halaman pilihan (simetris) ---------------------- */
+.rd__choices { display: none; }
+.rd--choice .rd__choices {
+  position: absolute; z-index: 7; left: 0; right: 0; bottom: 12px; margin: 0 auto;
+  width: min(620px, calc(100% - 24px));
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: stretch;
+}
+.rd__opt {
+  display: flex; flex-direction: column; min-width: 0;
+  background: #FFFDF6; border-radius: 22px; overflow: hidden;
+  border: 3px solid #FFD166;
+  box-shadow: 0 5px 0 #C58C36, 0 14px 26px -12px rgb(0 0 0 / 0.55);
+  animation: popIn .45s cubic-bezier(.2, 1.2, .4, 1) both;
+}
+.rd__opt:nth-child(2) { animation-delay: .08s; }
+.rd__opt:active { transform: translateY(3px); box-shadow: 0 2px 0 #C58C36; }
+.rd__opt.is-picked { border-color: #4E9E6A; box-shadow: 0 5px 0 #2A7048, 0 0 0 6px rgb(78 158 106 / .35); }
+.rd__optart {
+  position: relative; display: block; aspect-ratio: 5 / 4; width: 100%; overflow: hidden; flex: none;
+  background: radial-gradient(80% 70% at 50% 100%, #F4E7C3 0%, #FBF4E1 70%);
+}
+.rd__optlbl {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  min-height: calc(2 * 1.2em + 18px); padding: 9px 10px;
+  font: 800 15px/1.2 var(--font); color: var(--rd-ink);
+  border-top: 2px dashed #F1DFB4;
+}
+.opt-group { position: absolute; inset: 9% 6% 5%; display: flex; align-items: flex-end; justify-content: center; }
+.opt-img { display: block; height: 100%; width: auto; max-width: 64%; object-fit: contain; object-position: center bottom; }
+.opt-img--bird { height: 32%; align-self: flex-start; margin-left: -4%; animation: flutter 2.4s ease-in-out infinite; }
+.opt-img--pair { margin-left: -18%; height: 86%; } /* Kak Rara sedikit lebih besar dari Moni */
+.opt-fruit { height: 42%; width: auto; margin-left: -26%; }
+.opt-away { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; width: 46%; flex: none; margin-left: -2%; }
+.opt-arrow { width: 52%; height: auto; margin-bottom: 2%; animation: rdNudge 1.2s ease-in-out infinite; }
+.opt-img--small { height: 86%; width: auto; max-width: none; }
+/* Kak Rara selalu lebih besar dari Moni */
+.opt-img--moni { height: 80%; }
+
+/* Gambar lebar: kartu pilihan di kanan, tokoh terlihat di kiri */
+.rd--choice .rd__art[data-layout="side"] .rd__choices {
+  left: auto; right: 16px; top: 74px; bottom: 16px; margin: 0;
+  width: min(54%, 560px); align-content: center;
+}
+.rd__art[data-layout="side"] .rd__opt { align-self: center; }
+
+/* Teks lebih besar di iPad */
+body.is-tablet .screen.rd { --rd-max: 34; --rd-min: 20; }
+body.is-tablet .rd__nav { min-height: 64px; font-size: 21px; padding: 0 22px; }
+body.is-tablet .rd__play { width: 64px; height: 64px; }
+body.is-tablet .rd__chip { min-height: 52px; font-size: 18px; padding: 0 18px; }
+body.is-tablet .rd__optlbl { font-size: 18px; }
+
+/* Kuis di iPad: Moni tidak raksasa, jawaban selalu terlihat */
+body.is-tablet .forest-quiz .quiz-stage { min-height: 0; padding-top: 64px; }
+body.is-tablet .forest-quiz .quiz-dialogue { max-width: 760px; margin: 0 auto; grid-template-columns: 180px minmax(0, 1fr); }
+body.is-tablet .forest-quiz .checkin .answers { max-width: 760px; margin: 0 auto; width: 100%; }
+body.is-tablet .forest-quiz .checkin .faces { max-width: 520px; margin: 0 auto; width: 100%; }
+body.is-tablet .forest-quiz .checkin .answer__art { max-height: 30vh; }
+body.is-tablet .forest-quiz .checkin .answer__t { font-size: 18px; }
+
+/* ============================ PANGGUNG & TOKOH ============================ */
+.world-actor {
+  position: absolute; translate: -50% -100%;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.world-actor__in, .world-actor__flip { height: 100%; }
+.world-actor__in { animation: actorEnter .55s cubic-bezier(.2, 1.3, .4, 1) var(--enter, 0s) both; transform-origin: 50% 100%; }
+.world-actor.is-flipped .world-actor__flip { transform: scaleX(-1); }
+.world-actor__img {
+  display: block; height: 100%; width: auto; max-width: none;
+  transform-origin: 50% 100%;
+  animation-duration: 3.2s; animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite; animation-delay: var(--d, 0s);
+  filter: drop-shadow(0 5px 4px rgb(30 25 10 / 0.22));
+  user-select: none; -webkit-user-drag: none;
+}
+.world-actor.is-poked { animation: actorPoke .45s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes actorEnter { from { opacity: 0; transform: translateY(14%) scale(.86); } }
+@keyframes actorPoke { 40% { transform: scale(1.08, .92); } 70% { transform: scale(.96, 1.05); } }
+
+/* Gerak diam per pose (semua tokoh bergerak) */
+.anim-breathe .world-actor__img { animation-name: breathe; }
+.anim-talk .world-actor__img    { animation-name: talk; animation-duration: 1.7s; }
+.anim-wave .world-actor__img    { animation-name: wave; animation-duration: 1.3s; }
+.anim-cheer .world-actor__img   { animation-name: cheer; animation-duration: .95s; }
+.anim-hop .world-actor__img     { animation-name: hop; animation-duration: 1.25s; }
+.anim-proud .world-actor__img   { animation-name: proud; animation-duration: 2.4s; }
+.anim-huff .world-actor__img    { animation-name: huff; animation-duration: 1.9s; }
+.anim-sad .world-actor__img     { animation-name: sad; animation-duration: 3.6s; }
+.anim-cry .world-actor__img     { animation-name: cry; animation-duration: .7s; }
+.anim-shiver .world-actor__img  { animation-name: cry; animation-duration: .55s; }
+.anim-sleep .world-actor__img   { animation-name: sleep; animation-duration: 3.8s; }
+.anim-sneak .world-actor__img   { animation-name: sneak; animation-duration: 2.2s; }
+.anim-hug .world-actor__img     { animation-name: hug; animation-duration: 2.3s; }
+.anim-clap .world-actor__img    { animation-name: clap; animation-duration: .6s; }
+.anim-stir .world-actor__img    { animation-name: stir; animation-duration: 1.5s; }
+.anim-wash .world-actor__img    { animation-name: wash; animation-duration: 1.1s; }
+.anim-worry .world-actor__img   { animation-name: worry; animation-duration: 1.5s; }
+.anim-carry .world-actor__img   { animation-name: carry; animation-duration: .85s; }
+.anim-bow .world-actor__img     { animation-name: bow; animation-duration: 2.8s; }
+.anim-flutter .world-actor__img { animation-name: flutter; animation-duration: 2.3s; filter: none; }
+.anim-shake .world-actor__img   { animation-name: shake; animation-duration: .5s; filter: none; }
+
+@keyframes breathe { 50% { transform: scale(1.015, 1.035); } }
+@keyframes talk    { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.8deg) translateY(-1.5%); } }
+@keyframes wave    { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3.5deg) translateY(-2%); } }
+@keyframes cheer   { 0%, 100% { transform: translateY(0) scale(1, 1); } 15% { transform: translateY(0) scale(1.05, .94); } 50% { transform: translateY(-9%) scale(.97, 1.04); } }
+@keyframes hop     { 0%, 60%, 100% { transform: translateY(0) scale(1, 1); } 30% { transform: translateY(-8%) scale(.97, 1.04); } }
+@keyframes proud   { 50% { transform: scale(1.04) rotate(1.2deg); } }
+@keyframes huff    { 0%, 100% { transform: scale(1, 1); } 20% { transform: scale(1.05, .96); } 40% { transform: scale(1, 1); } }
+@keyframes sad     { 0%, 100% { transform: rotate(-1.5deg) translateY(0); } 50% { transform: rotate(1deg) translateY(1.2%); } }
+@keyframes cry     { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-1.4%) rotate(-1deg); } 75% { transform: translateX(1.4%) rotate(1deg); } }
+@keyframes sleep   { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.02, 1.05); } }
+@keyframes sneak   { 0%, 100% { transform: translateX(-4%) translateY(0); } 25% { transform: translateX(-1%) translateY(-2.5%); } 50% { transform: translateX(3%) translateY(0); } 75% { transform: translateX(0) translateY(-2.5%); } }
+@keyframes hug     { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes clap    { 50% { transform: scale(1.03, .96) translateY(-1%); } }
+@keyframes stir    { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg) translateY(-1%); } }
+@keyframes wash    { 0%, 100% { transform: rotate(-4deg) translateY(0); } 50% { transform: rotate(4deg) translateY(-2%); } }
+@keyframes worry   { 0%, 100% { transform: translateX(0) rotate(0); } 25% { transform: translateX(-1.5%) rotate(-2deg); } 75% { transform: translateX(1.5%) rotate(2deg); } }
+@keyframes carry   { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-3.5%) rotate(1.5deg); } }
+@keyframes bow     { 0%, 25%, 100% { transform: rotate(0); } 55%, 75% { transform: rotate(5deg) translateY(1.5%); } }
+@keyframes flutter { 0%, 100% { transform: translate(0, 0) rotate(-4deg); } 30% { transform: translate(6%, -14%) rotate(5deg); } 65% { transform: translate(-5%, -7%) rotate(-2deg); } }
+@keyframes shake   { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+
+/* Zzz di atas Moni tidur */
+.world-zzz { position: absolute; translate: -50% -50%; display: flex; gap: .3em; font: 800 clamp(14px, 3.4vw, 24px)/1 var(--font); color: #EAF0FF; text-shadow: 0 2px 4px rgb(0 0 30 / .6); pointer-events: none; }
+.world-zzz i { font-style: normal; animation: zzz 2.6s ease-in-out infinite; opacity: 0; }
+.world-zzz i:nth-child(2) { animation-delay: .6s; font-size: 1.25em; }
+.world-zzz i:nth-child(3) { animation-delay: 1.2s; font-size: 1.5em; }
+@keyframes zzz { 0% { opacity: 0; transform: translate(0, 10px) scale(.7); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(10px, -26px) scale(1.1); } }
+
+/* Air di depan Moni yang mandi */
+.world-water {
+  position: absolute; translate: -50% -78%; pointer-events: none; border-radius: 50% 50% 46% 46% / 30% 30% 70% 70%;
+  background: linear-gradient(180deg, rgb(150 226 230 / .0) 0%, rgb(92 205 214 / .85) 28%, rgb(60 190 200 / .92) 100%);
+  overflow: hidden;
+}
+.world-water::before, .world-water::after {
+  content: ""; position: absolute; left: 10%; right: 10%; top: 26%; height: 14%;
+  border: 3px solid rgb(234 251 255 / .85); border-color: rgb(234 251 255 / .85) transparent transparent;
+  border-radius: 50%; animation: ripple 2.4s ease-out infinite;
+}
+.world-water::after { animation-delay: 1.2s; }
+@keyframes ripple { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.15); opacity: 0; } }
+
+/* Kilau ekor Rara */
+.world-shine { position: absolute; translate: -50% -50%; aspect-ratio: 1; pointer-events: none; }
+.world-shine::before, .world-shine::after {
+  content: "✦"; position: absolute; color: #FFF2A8; font-size: 2em; text-shadow: 0 0 8px #fff;
+  animation: twinkle 1.4s ease-in-out infinite;
+}
+.world-shine::after { left: 70%; top: 50%; font-size: 1.2em; animation-delay: .5s; }
+@keyframes twinkle { 50% { opacity: .2; transform: scale(.6); } }
+
+/* ============================== POP-UP ============================== */
+.pop-backdrop {
+  position: absolute; inset: 0; z-index: 80;
+  display: grid; place-items: center; padding: 20px;
+  background: rgb(12 26 20 / 0.5);
+  animation: fadeIn .18s ease both;
+}
+.pop-backdrop.is-leaving { animation: popOut .16s ease forwards; }
+@keyframes popOut { to { opacity: 0; } }
+.pop {
+  position: relative; width: min(340px, 100%); max-height: 100%; overflow-y: auto;
+  display: grid; gap: 10px; padding: 18px; text-align: center;
+  background: #FFFDF7; border-radius: 28px;
+  box-shadow: 0 26px 50px -18px rgb(0 0 0 / 0.55);
+  animation: popIn .32s cubic-bezier(.2, 1.2, .4, 1) both;
+  font-family: var(--font-body);
+}
+.pop__x {
+  position: absolute; top: 10px; right: 10px; z-index: 2; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; background: #fff; color: var(--ink);
+  box-shadow: 0 2px 8px rgb(0 0 0 / .14);
+}
+.pop__art {
+  height: clamp(96px, 19vh, 150px); border-radius: 22px; overflow: hidden;
+  display: grid; place-items: center; grid-template-rows: minmax(0, 100%); padding: 8px;
+  background: #EAF2FA;
+}
+.pop__art--moni { background: #E8F4EA; }
+.pop__artin { display: contents; }
+.pop__art svg, .pop__art img { height: 100%; width: auto; max-width: 100%; min-height: 0; }
+.pop__title { font: 800 27px/1.1 var(--font); color: var(--ink); margin-top: 2px; }
+.pop--kata .pop__title { font-size: 34px; }
+.pop__text { font-size: 16px; line-height: 1.45; color: var(--ink-soft); }
+.pop--long .pop__text { text-align: left; font-size: 15px; }
+.pop__tip { background: #FFF6DA; border-radius: 14px; padding: 10px 12px; font-size: 15px; line-height: 1.4; color: #5A4A1D; text-align: left; }
+.pop__pantun p { font: italic 700 17px/1.55 var(--font-body); color: #3c2a05; }
+.pop__actions { display: grid; gap: 8px; margin-top: 4px; }
+.pop__actions .btn { min-height: 54px; }
+.pop__list { display: grid; gap: 8px; }
+.pop__list .is-picked { border-color: var(--forest-600); background: var(--leaf-100); }
+body.is-tablet .pop { width: min(400px, 100%); }
+
+/* ===================== KUIS: gambar dulu, teks kecil ===================== */
+.forest-quiz .checkin .answers {
+  grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none;
+  align-content: start;
+}
+.forest-quiz .checkin .answer {
+  flex-direction: column; justify-content: flex-start; align-items: stretch;
+  min-height: 0; padding: 8px 8px 10px; gap: 8px; text-align: center;
+}
+.forest-quiz .checkin .answer::before { display: none; }
+.forest-quiz .checkin .answer__art {
+  width: 100%; height: auto; min-width: 0; aspect-ratio: 1; padding: 6px;
+  border-radius: 18px; display: grid; place-items: center;
+}
+.forest-quiz .checkin .answer__art svg, .forest-quiz .checkin .answer__art img { width: 100%; height: 100%; object-fit: contain; }
+.forest-quiz .checkin .answer__t { font-size: 14px; line-height: 1.15; font-weight: 800; }
+.forest-quiz .checkin .answer.correct::after { top: 6px; right: 6px; }
+.forest-quiz .checkin .faces {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; align-content: start;
+  width: 100%; max-width: 440px; margin-left: auto; margin-right: auto;
+}
+.forest-quiz .checkin .face { min-height: 0; padding: 8px 6px 10px; display: grid; gap: 6px; justify-items: center; height: auto; width: auto; }
+.face__img { width: 100%; aspect-ratio: 420 / 292; object-fit: contain; display: block; }
+.answer__art .face__img { aspect-ratio: auto; }
+/* Empat perasaan: dua di atas, dua di bawah */
+.forest-quiz .checkin .face { padding: 10px 8px 12px; gap: 8px; }
+.forest-quiz .checkin .face .face__img { width: 78%; }
+.forest-quiz .checkin .face__label { font-size: 17px; }
+
+/* ================ Orang dewasa terpercaya: keluarga monyet ================ */
+.trusted button { padding: 10px 6px 12px; gap: 6px; }
+.trusted-art { display: flex; align-items: flex-end; justify-content: center; height: 92px; width: 100%; }
+.trusted-art img { height: 100%; width: auto; max-width: 64%; object-fit: contain; animation: breathe 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
+.trusted-art img + img { margin-left: -14%; animation-delay: -1.1s; }
+.trusted-art img.is-small { height: 80%; }
+.trusted button span:last-child { font-size: 14px; color: var(--ink); }
+body.is-tablet .trusted-art { height: 150px; }
+
+/* ---------- Gambar tokoh tanpa latar dan tanpa terpotong ----------
+   Moni dan keluarga monyet selalu tampil utuh (kepala sampai kaki)
+   di atas warna kartu, tanpa kotak atau lingkaran berwarna di belakangnya. */
+.moni-full { display: block; height: 100%; width: auto; max-width: 100%; object-fit: contain; margin: 0 auto; }
+
+/* Siapa yang memakai HP ini */
+.who__card .who__icon,
+.who__card--parent .who__icon {
+  width: 64px; min-width: 64px; height: 80px;
+  background: transparent; border-radius: 0; overflow: visible; padding: 0;
+}
+.who__icon img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+
+/* Avatar di beranda dan dasbor */
+.screen:not(.screen--parent) .home__greet .who__icon.home__avatar {
+  width: 52px !important; min-width: 52px !important; height: 64px !important;
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+  border-radius: 0 !important; padding: 0;
+}
+.profile-dot { background: transparent; border-radius: 0; width: 34px; height: 42px; padding: 0; }
+
+/* Pilih gaya Moni: kotak bergaris, gambar utuh */
+.avatars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.avatar-opt.avatar-opt--moni {
+  position: relative; width: auto; height: 112px; padding: 10px 8px 8px;
+  border-radius: 20px; border: 3px solid var(--line); background: transparent;
+}
+.avatar-opt.avatar-opt--moni[aria-pressed="true"] { border-color: var(--forest-600); background: transparent; }
+.avatar-opt--moni[aria-pressed="true"]::after,
+.fur-opt[aria-pressed="true"]::after {
+  content: "✓"; position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--forest-600); color: #fff; font: 800 14px/1 var(--font-body);
+}
+/* Gambar mengisi kotak dalam tile dan selalu utuh, di HP maupun iPad */
+.avatar-opt--moni .moni-full {
+  position: absolute; left: 8px; top: 10px; width: calc(100% - 16px); height: calc(100% - 18px);
+  max-width: none; margin: 0; object-fit: contain; object-position: center bottom;
+}
+body.is-tablet .avatar-opt.avatar-opt--moni { height: 150px; }
+body.is-tablet .avatars { max-width: 560px; }
+
+/* Tanpa bentuk warna di belakang Moni (dasbor dan panduan orang tua) */
+.summary-moni::before { content: none; }
+.guide-moni { background: transparent; border-radius: 0; }
+
+/* Pilih warna bulu: Moni berdiri diam, utuh */
+.fur-opt { position: relative; }
+.fur-opt[aria-pressed="true"] { background: transparent; }
+.fur-opt > div { height: 104px; display: flex; align-items: flex-end; justify-content: center; }
+body.is-tablet .fur-opt { width: 160px; }
+body.is-tablet .fur-opt > div { height: 150px; }
+
+/* Tokoh di kartu beranda dan sampul ikut bergerak */
+.actor > svg { animation: none; }
+.actor.anim-wave > svg { animation: wave 1.3s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.actor.anim-cheer > svg { animation: cheer .95s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.actor.anim-hop > svg { animation: hop 1.25s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.actor.anim-proud > svg { animation: proud 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.actor.anim-breathe > svg { animation: breathe 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.actor[style*="--d"] > svg { animation-delay: var(--d); }
+
+/* Beranda: petunjuk di akhir isi, tidak menutupi kartu di HP pendek */
+.home__hint { margin-top: 4px; color: #365b47; text-align: center; font-size: var(--fs-xs); font-weight: 700; }
+
+/* Gerbang orang tua: soal kali dua angka */
+.gate__q { font-size: clamp(22px, 6vw, 28px); text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .world-actor__img, .world-actor__in, .actor > svg, .trusted-art img, .opt-img--bird, .opt-arrow,
+  .rd__next.is-ready, .world-zzz i, .world-water::before, .world-water::after, .world-shine::before, .world-shine::after {
+    animation: none !important;
+  }
+  .world-zzz i { opacity: 1; }
+}

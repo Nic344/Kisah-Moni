@@ -1,0 +1,122 @@
+/* ============================================================
+   KISAH MONI — Design tokens v2
+   Dipetakan dari PRD + plan Android. Nanti bisa jadi Flutter
+   ThemeData / design tokens tanpa ubah nilai.
+   v2: palet lebih hangat, tipografi rounded (Baloo 2),
+   tambahan token animasi & kedalaman.
+   ============================================================ */
+:root {
+  /* ---- Warna inti (hutan Nusantara) ---- */
+  --paper: #FDF8EE;
+  --paper-2: #F6EEDF;
+  --forest-900: #0E2B1C;
+  --forest-800: #15412C;
+  --forest-700: #1F5B3B;
+  --forest-600: #2A7048;
+  --leaf-500: #4E9E6A;
+  --leaf-300: #9CCFAE;
+  --leaf-100: #E2F1E6;
+
+  --sun-500: #FFC24B;
+  --sun-400: #FFD166;
+  --sun-300: #FFDA8F;
+  --coral-500: #FF7A59;
+  --coral-100: #FFE3DA;
+  --sky-500: #7FC8E0;
+  --sky-100: #E2F3F8;
+  --berry-500: #B983FF;
+
+  /* ---- Warna permen (tema anak v3) ---- */
+  --candy-sun: #FFD166;
+  --candy-sun-soft: #FFF3CF;
+  --candy-coral: #FF9E7D;
+  --candy-coral-soft: #FFE9E0;
+  --candy-sky: #8FD8F0;
+  --candy-sky-soft: #E3F5FC;
+  --candy-berry: #C9A6FF;
+  --candy-berry-soft: #F1E8FF;
+  --candy-leaf: #9AD6AB;
+  --candy-leaf-soft: #E6F6EA;
+  --candy-pink: #FFB3C7;
+  --candy-pink-soft: #FFEAF0;
+
+  --ink: #17281F;
+  --ink-soft: #4B6157;
+  --ink-faint: #8A9A91;
+  --line: #E4DCC9;
+  --white: #FFFFFF;
+
+  /* ---- Warna mode orang tua (lebih tenang) ---- */
+  --p-bg: #F4F6F3;
+  --p-surface: #FFFFFF;
+  --p-line: #E1E6E1;
+  --p-ink: #1B2A22;
+  --p-muted: #5C6B63;
+  --p-accent: #1F5B3B;
+
+  /* ---- Status ---- */
+  --ok: #2E8B57;
+  --warn: #D98324;
+  --danger: #C0392B;
+
+  /* ---- Bentuk ---- */
+  --r-xs: 10px;
+  --r-sm: 14px;
+  --r-md: 20px;
+  --r-lg: 28px;
+  --r-xl: 36px;
+  --r-pill: 999px;
+  /* PRD: target sentuh minimum 56dp */
+  --tap: 56px;
+
+  /* ---- Jarak ---- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-7: 32px;
+  --s-8: 40px;
+
+  /* ---- Tipografi v2 (rounded, ramah anak) ---- */
+  --font: "Baloo 2", ui-rounded, "Segoe UI Variable Display", "Segoe UI",
+    system-ui, -apple-system, "Roboto", sans-serif;
+  --font-body: "Nunito", "Segoe UI", system-ui, -apple-system, "Roboto", sans-serif;
+  /* Skala v3: lebih besar, target anak 5-8 tahun di HP */
+  --fs-xs: 13px;
+  --fs-sm: 15px;
+  --fs-md: 17px;
+  --fs-lg: 21px;
+  --fs-xl: 27px;
+  --fs-2xl: 34px;
+  --fs-3xl: 44px;
+
+  /* ---- Bayangan ---- */
+  --sh-sm: 0 2px 6px rgb(23 40 31 / 0.08);
+  --sh-md: 0 8px 24px -8px rgb(23 40 31 / 0.22);
+  --sh-lg: 0 20px 50px -16px rgb(23 40 31 / 0.35);
+  /* Bayangan "permen" untuk tombol utama anak */
+  --sh-pop: 0 5px 0 -2px rgb(14 43 28 / 0.45);
+  --sh-pop-sun: 0 5px 0 -2px rgb(160 110 10 / 0.4);
+
+  /* ---- Durasi animasi ---- */
+  --t-fast: 0.15s;
+  --t-base: 0.25s;
+  --e-pop: cubic-bezier(0.2, 1.3, 0.4, 1);
+  --e-out: cubic-bezier(0.22, 0.68, 0.32, 1);
+
+  /* ---- Ukuran layar (Android acuan 390x844) ---- */
+  --device-w: 390px;
+  --device-h: 844px;
+}
+
+/* Versi gelap untuk mode malam cerita (scene 2 / bedtime) */
+[data-mood="night"] {
+  --paper: #101C2E;
+  --paper-2: #16243A;
+  --ink: #EAF1FF;
+  --ink-soft: #B3C2D8;
+  --line: #26374F;
+  --white: #16243A;
+}

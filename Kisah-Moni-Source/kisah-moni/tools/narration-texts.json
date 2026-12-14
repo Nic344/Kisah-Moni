@@ -1,0 +1,170 @@
+[
+  {
+    "key": "p1",
+    "text": "Sampurasun! Aku Moni, si lutung kecil dari hutan. Dengarkan pantunku, ya. Burung pipit terbang ke dahan, hinggap sebentar di pohon jati. Mari dengar kisah di hutan, tentang Moni yang baik hati."
+  },
+  {
+    "key": "p2",
+    "text": "Suatu hari, Ayah Raja Tua memilihku untuk memimpin hutan, karena aku suka menolong dan adil. Kak Rara cemberut. Pak Babi Hutan bilang, \"Moni terlalu kecil untuk jadi pemimpin.\""
+  },
+  {
+    "key": "p3",
+    "text": "Malam itu, Kak Rara mengendap-endap. Dia mengoleskan getah lengket ke buluku saat aku tidur."
+  },
+  {
+    "key": "p4",
+    "text": "Pagi harinya, buluku hitam dan lengket. Kak Rara bilang aku sakit, jadi aku harus pergi ke ujung hutan. Aku sedih sekali."
+  },
+  {
+    "key": "p5",
+    "text": "Di ujung hutan, aku mendengar suara tangisan. Ternyata Cici Kancil tersesat. Aku harus berani menolongnya!"
+  },
+  {
+    "key": "p6",
+    "text": "\"Tidak apa-apa menangis, Cici,\" kataku sambil memeluknya. Kami berjalan bersama sampai Cici bertemu ibunya."
+  },
+  {
+    "key": "p7",
+    "text": "Di jalan, kami bertemu Pak Kura. Pak Kura memasak sup daun yang hangat, lalu membaginya dengan kami."
+  },
+  {
+    "key": "p8",
+    "text": "Pak Kura menunjukkan kolam yang jernih. Aku mandi, dan buluku bersih dan berkilau lagi!"
+  },
+  {
+    "key": "p9",
+    "text": "Aku pulang. Kak Rara mengajakku lomba ekor paling berkilau. Ayah menilai dengan adil. Kak Rara menang, dan aku bilang, \"Selamat, Kak!\""
+  },
+  {
+    "key": "p10",
+    "text": "Tiba-tiba, langit menjadi gelap. Angin bertiup kencang. Badai datang! Sarang-sarang burung bergoyang."
+  },
+  {
+    "key": "p12",
+    "text": "\"Aku punya ide! Kita bawa sarang ke gua batu.\" Aku, Cici, dan teman-teman membawanya bersama. Kak Rara bersembunyi supaya bulunya tidak kotor."
+  },
+  {
+    "key": "p13",
+    "text": "Badai pun reda. Semua hewan berkumpul. Pak Babi Hutan menunduk dan berkata, \"Aku salah. Pemimpin itu bukan yang paling besar, tapi yang paling peduli.\""
+  },
+  {
+    "key": "p14",
+    "text": "Kak Rara mendekat dengan kepala tertunduk. \"Maaf, Moni. Aku yang mengoleskan getah itu,\" katanya pelan."
+  },
+  {
+    "key": "p16",
+    "text": "Hari itu, semua hewan memilihku menjadi pemimpin hutan. Aku memeluk Kak Rara, lalu kami memperbaiki sarang bersama."
+  },
+  {
+    "key": "p17",
+    "text": "Sekarang aku tahu, siapa pun bisa jadi pemimpin. Anak perempuan atau anak laki-laki, besar atau kecil. Yang penting, kita peduli dan adil. Terima kasih sudah mendengarkan ceritaku! Yuk, kita ngobrol sebentar."
+  },
+  {
+    "key": "pantun",
+    "text": "Burung pipit terbang ke dahan,. hinggap sebentar di pohon jati.. Mari dengar kisah di hutan,. tentang Moni yang baik hati."
+  },
+  {
+    "key": "choice-c1",
+    "text": "Aduh, apa yang harus aku lakukan? Menolong burung menyelamatkan sarangnya, atau bersembunyi menjaga buah-buahanku?"
+  },
+  {
+    "key": "tip-c1",
+    "text": "Hmm, pemimpin yang baik menolong teman dulu. Buah bisa dicari lagi. Ayo kita pilih lagi! Kalau ada badai, tetap di dalam rumah dan dekat dengan orang dewasa, ya."
+  },
+  {
+    "key": "choice-c2",
+    "text": "Kak Rara sudah minta maaf. Apa yang harus aku lakukan? Memaafkan Kak Rara dan mengajaknya membantu, atau menyuruhnya pergi?"
+  },
+  {
+    "key": "tip-c2",
+    "text": "Semua orang pernah salah. Minta maaf itu berani, dan memaafkan juga berani. Ayo kita pilih lagi!"
+  },
+  {
+    "key": "kata-lutung",
+    "text": "lutung. Lutung adalah monyet berbulu hitam yang suka makan daun."
+  },
+  {
+    "key": "kata-berani",
+    "text": "berani. Berani artinya tetap berbuat baik, walaupun kita takut."
+  },
+  {
+    "key": "kata-adil",
+    "text": "adil. Adil artinya memperlakukan semua dengan sama."
+  },
+  {
+    "key": "kata-maaf",
+    "text": "maaf. Maaf adalah kata yang kita ucapkan saat kita berbuat salah."
+  },
+  {
+    "key": "q1",
+    "text": "Kenapa hewan-hewan memilih Moni jadi pemimpin?"
+  },
+  {
+    "key": "q1-right",
+    "text": "Betul! Pemimpin itu yang peduli pada teman."
+  },
+  {
+    "key": "q2",
+    "text": "Bagaimana perasaan Moni waktu harus pergi dari rumah?"
+  },
+  {
+    "key": "q2-right",
+    "text": "Iya, Moni sedih. Tidak apa-apa merasa sedih."
+  },
+  {
+    "key": "q3",
+    "text": "Gambar mana yang menunjukkan berani?"
+  },
+  {
+    "key": "q3-right",
+    "text": "Hebat! Berani artinya tetap berbuat baik walaupun takut."
+  },
+  {
+    "key": "quiz-retry",
+    "text": "Hmm, coba lihat lagi, ya!"
+  },
+  {
+    "key": "kultur",
+    "text": "Tahukah kamu? Lutung jawa adalah hewan asli Indonesia. Bulunya hitam, makanannya daun, dan mereka tinggal berkelompok bersama keluarganya. Cerita Lutung Kasarung berasal dari tanah Sunda, Jawa Barat. Dulu, cerita ini dibawakan sambil dilagukan oleh juru pantun."
+  },
+  {
+    "key": "feel",
+    "text": "Bagaimana perasaanmu sekarang?"
+  },
+  {
+    "key": "feel-thanks",
+    "text": "Terima kasih sudah cerita, ya!"
+  },
+  {
+    "key": "trusted",
+    "text": "Kalau kamu sedih atau takut, siapa yang bisa kamu ceritakan?"
+  },
+  {
+    "key": "sticker",
+    "text": "Kamu hebat! Kamu sudah menyelesaikan cerita Moni."
+  },
+  {
+    "key": "locked",
+    "text": "Minta Bunda atau Ayah membuka cerita ini bersamamu ya!"
+  },
+  {
+    "key": "home",
+    "text": "Sampurasun! Mau mendengarkan cerita Moni?"
+  },
+  {
+    "key": "who",
+    "text": "Siapa yang memakai HP ini? Pilih orang tua atau anak."
+  },
+  {
+    "key": "sample",
+    "text": "Halo! Namaku Moni. Ayo dengarkan ceritaku!"
+  },
+  {
+    "key": "plus-active",
+    "text": "Moni Plus sudah aktif. Terima kasih!"
+  },
+  {
+    "key": "report",
+    "text": "Laporan bulanan siap diunduh."
+  }
+]
